@@ -1,0 +1,14 @@
+﻿@model Post;
+@{
+    ViewData["Title"] = "Статья страничка";
+}
+<h1>@Model.Title</h1><p>@Model.Created</p>
+@foreach(var tag in Model.Tags)
+{
+    <em>@tag</em>
+}
+
+<p>
+    @Model.Content;
+</p>
+

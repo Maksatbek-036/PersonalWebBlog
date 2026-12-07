@@ -1,8 +1,54 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+@model HomePageViewModel;
+    var SiteProfile = Model.SiteProfile;
+    var Posts = Model.Posts;
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+<div class="SiteProfile ">
+
+<div class="shortBio font-monospace" >@SiteProfile.ShortBio</div>
+    <div class="col" >
+        <img class="avatar-img rounded-circle  object-fit-cover" src="@SiteProfile.AvatarUrl" alt="Avatar" />
+        <h2>   @SiteProfile.FullName</h2>
+    <ul class="list-unstyled text-break text-lg-start">
+         
+            <li>@SiteProfile.Tagline</li>
+        <li>@SiteProfile.Email</li>
+        <li>@SiteProfile.GitHubUrl</li>
+        <li>@SiteProfile.TelegramUrl</li>
+    </ul>
 </div>
+    
+</div>
+<hr />
+<div class="post">
+    <form >
+        <p>
+            <label>Фильтровать:</label>
+            <select class="form-select-lg" >
+                <option >по возрастанию даты</option>
+                <option >по убыванию даты</option>
+            </select>
+        </p>
+    </form>
+    <div class="list-group text-break text-lg-start mb-3">
+        @foreach (var post in Posts)
+        {
+            <a href="#" class="list-group-item list-group-item-action py-3">
+                <h5 class="mb-1 fs-3 text-black">@post.Title</h5>
+                @if (!string.IsNullOrEmpty(post.Summary))
+                {
+                    <p class="mb-0 text-muted">@post.Summary</p>
+                }
+            </a>
+        }
+    </div>
+
+    <a href="update" class="btn btn-outline-primary">Загрузить еще</a>
+
+</div>
+
