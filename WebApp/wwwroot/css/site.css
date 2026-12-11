@@ -35,7 +35,7 @@ body {
 }
 .SiteProfile {
     display: flex;
-    gap: 24px; 
+   
     max-width: 1200px; 
     width: 100%;
     margin: 0 auto; 
@@ -52,12 +52,11 @@ body {
 .shortBio {
     font-family: Magneto;
     font-size: x-large;
-    
-    
+  
     overflow-wrap: break-word; /* переносит слишком длинные слова/ссылки */
     word-break: break-word;
     white-space: normal;
     border: 1px solid rgba(0, 0, 0, 0.15); /* толщина | стиль | цвет */
    
-    padding:1em;
+   
 }

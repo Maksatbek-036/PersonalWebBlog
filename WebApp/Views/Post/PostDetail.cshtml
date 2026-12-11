@@ -5,10 +5,19 @@
 <h1>@Model.Title</h1><p>@Model.Created</p>
 @foreach(var tag in Model.Tags)
 {
-    <em>@tag</em>
+    <em>@tag.Name</em>
 }
 
 <p>
     @Model.Content;
 </p>
+<div>
+    
+   
+        <a href="@Url.Action("Detail", "Post", new { id = Model.Id - 1 })">Назад к предыдущей</a>
+        <a href="@Url.Action("Detail", "Post", new { id = Model.Id + 1 })">К следующей</a>
+    
+
+
+</div>
 

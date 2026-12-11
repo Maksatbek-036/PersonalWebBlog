@@ -31,7 +31,7 @@ namespace WebApp.Repository
         Summary = "Как использовать индексы и избегать проблем с производительностью при работе с большими базами данных.",
         Content = "Подробный разбор планов выполнения запросов и индексов...",
         IsPublished = true,
-        Created = DateTime.Now.AddDays(-5),
+        Created = DateTime.Now.AddMonths(-1),
         Updated = DateTime.Now.AddDays(-5),
         Tags = new List<Tag>
         {
@@ -47,7 +47,7 @@ namespace WebApp.Repository
         Summary = "Пошаговое руководство по ветвлению, слиянию и разрешению конфликтов в командной разработке.",
         Content = "Разбираем команды git init, commit, push и pull...",
         IsPublished = true,
-        Created = DateTime.Now.AddDays(-2),
+        Created = DateTime.Now.AddYears(-2),
         Updated = DateTime.Now.AddDays(-1),
         Tags = new List<Tag>
         {
@@ -63,7 +63,38 @@ namespace WebApp.Repository
         Summary = "Эта статья еще не готова, поэтому она не должна отображаться на главной странице.",
         Content = "В процессе написания...",
         IsPublished = false,
-        Created = DateTime.Now,
+        Created = DateTime.Now.AddMonths(-5),
+        Updated = DateTime.Now,
+        Tags = new List<Tag>
+        {
+            new Tag { Name = "Docker" }
+        }
+    }
+    ,
+    new Post()
+    {
+         Id = 5,
+        Title = "Черновик будущей статьи про Docker",
+        Slug = "chernovik-docker",
+        Summary = "Эта статья еще не готова, поэтому она не должна отображаться на главной странице.",
+        Content = "В процессе написания...",
+        IsPublished = true,
+        Created = DateTime.Now.AddMonths(-9),
+        Updated = DateTime.Now,
+        Tags = new List<Tag>
+        {
+            new Tag { Name = "Docker" }
+        }
+    },
+    new Post()
+    {
+         Id = 6,
+        Title = "Черновик будущей статьи про Docker",
+        Slug = "chernovik-docker",
+        Summary = "Эта статья еще не готова, поэтому она не должна отображаться на главной странице.",
+        Content = "В процессе написания...",
+        IsPublished = true,
+        Created = DateTime.Now.AddMonths(-26),
         Updated = DateTime.Now,
         Tags = new List<Tag>
         {
@@ -73,19 +104,48 @@ namespace WebApp.Repository
 };
 
 
-
+        public PostRepository()
+        {
+            this.posts = GetAll();
+        }
 
         public Post[] GetAll()
         {
-            
-                return this.posts;
+            var res = from p in posts
+                      where p.IsPublished == true 
+                      select p;
+
+            return res.ToArray();
         }
         public Post GetById(int id)
         {
+            
             var post = posts.FirstOrDefault(p=>p.Id==id);
+            
            
             return post;
 
         }
+        public Post[] GetSortedByDate(bool ascending)
+        {
+            if (ascending)
+            {
+                
+                return posts.OrderBy(p => p.Created).ToArray();
+            }
+            else
+            {
+              
+                return posts.OrderByDescending(p => p.Created).ToArray();
+            }
+        }
+        public Post[]GetByOfCounted(int count)
+        {
+            var res = from p in posts
+                      where p.IsPublished == true
+                      select p ;
+            return res.ToArray();
+        }
+
     }
 }

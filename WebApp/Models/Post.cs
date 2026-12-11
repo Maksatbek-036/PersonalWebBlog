@@ -10,7 +10,9 @@
         public bool IsPublished { get; set; }
         public DateTime Created { get; set; }
         public DateTime Updated { get; set; }
-        public virtual IEnumerable<Tag> Tags{ get; set; }
+        public virtual IList<Tag> Tags{ get; set; }
+        
+
 
     }
 }

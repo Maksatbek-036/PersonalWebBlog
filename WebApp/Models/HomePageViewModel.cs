@@ -1,4 +1,5 @@
-﻿using WebApp.Controllers;
+﻿
+using WebApp.Controllers;
 
 namespace WebApp.Models
 {
