@@ -17,7 +17,7 @@ namespace WebApp.Controllers
         public IActionResult Index()
         {
             SiteProfile profile;
-            List<Post> posts=postRepository.GetAll().ToList();
+            List<Post> posts=postRepository.GetPostsByPart(false,0).ToList();
             GetData(out profile);
 
             var model = new HomePageViewModel(profile,posts);
@@ -28,7 +28,7 @@ namespace WebApp.Controllers
         {
             profile = new SiteProfile
             {
-                AvatarUrl = "maks.jfif",
+                AvatarUrl = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCeHUbzUuQFVQGf-9ujURQ4jgXJvMEzInbS-ck_aITCg&s=10",
                 FullName = "Maksat",
                 Tagline = "Product Manager",
                 ShortBio = "Привет! Я начинающий IT-специалист с образованием в сфере информационных систем и технологий. Разрабатываю веб- и десктопные приложения на C# и .NET, а также увлекаюсь администрированием Windows и компьютерными сетями. В этом блоге делюсь практическим опытом, заметками по настройке систем и разборами задач из реальной разработки.",

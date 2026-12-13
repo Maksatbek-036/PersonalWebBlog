@@ -139,13 +139,14 @@ namespace WebApp.Repository
                 return posts.OrderByDescending(p => p.Created).ToArray();
             }
         }
-        public Post[]GetByOfCounted(int count)
+        public Post[]GetPostsByPart(bool ascending=false,int skip=0,int take=3)
         {
-            var res = from p in posts
-                      where p.IsPublished == true
-                      select p ;
-            return res.ToArray();
+            var result = GetAll();
+            result = GetSortedByDate(ascending);
+            result = result.Skip(skip).Take(take).ToArray();
+            return result;
         }
+      
 
     }
 }

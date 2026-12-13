@@ -2,7 +2,8 @@
 @{
     Layout = null;
 }
-<div class="list-group text-break text-lg-start mb-1">
+
+
     @if (Model == null)
     {
         <h2>Статьи скоро появятся</h2>
@@ -12,6 +13,8 @@
 
         @foreach (var post in Model)
         {
+            <div>
+
             <a href="@Url.Action("Detail", "Post", new { id = post.Id })" class="list-group-item list-group-item-action py-1">
                 <span class="text-muted">@post.Created</span>
                 <h5 class="mb-0 fs-3 text-black">@post.Title</h5>
@@ -28,7 +31,10 @@
                     <a href="/@post.Tags[i].Id">#@post.Tags[i].Name</a>
                 }
             </div>
+            </div>
 
         }
     }
-</div>
+
+
+

@@ -30,8 +30,19 @@ namespace WebApp.Controllers
             var model = postRepository.GetSortedByDate(ascending);
             return View("_PostList", model);
         }
-  
-        private  SiteProfile GetData()
+        public IActionResult LoadPosts(bool ascending,int skip)
+        {
+            var model = postRepository.GetPostsByPart(ascending,skip);
+            if (model.Count()==0)
+            {
+                return Content("");
+            }
+            return View("_PostList", model);
+        }
+
+
+
+        private SiteProfile GetData()
         {
            var profile = new SiteProfile
             {
