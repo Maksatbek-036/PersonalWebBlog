@@ -1,8 +1,70 @@
-﻿@{
+﻿@model HomePageViewModel
+@{
+    var SiteProfile = Model.SiteProfile;
+    var Posts = Model.Posts;
     ViewData["Title"] = "Home Page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="SiteProfile mt-5">
+    <div class="shortBio font-monospace">@SiteProfile.ShortBio</div>
+    <div class="container text-center">
+        <img class="avatar-img rounded-circle" src="@SiteProfile.AvatarUrl" alt="Avatar" />
+        <h2>@SiteProfile.FullName</h2>
+        <ul class="list-unstyled text-break text-lg-start">
+            <li>@SiteProfile.Tagline</li>
+            <li>@SiteProfile.Email</li>
+            <li>@SiteProfile.GitHubUrl</li>
+            <li>@SiteProfile.TelegramUrl</li>
+        </ul>
+    </div>
+</div>
+
+<hr />
+
+<div class="post">
+    <form method="get" class="mb-3">
+        <label for="sortSelect" class="form-label">Фильтровать:</label>
+        <select id="sortSelect" name="ascending" class="form-select-lg" onchange="loadSortedPosts(this.value)">
+            <option value="false" selected>по убыванию даты</option>
+            <option value="true">по возрастанию даты</option>
+        </select>
+    </form>
+
+    <div id="postList" class="post list-group text-break text-lg-start mb-1">
+        <partial name="~/Views/Post/_PostList.cshtml" model="Model.Posts" />
+    </div>
+
+    <a href="@Url.Action("Index", "Post")" class="btn btn-close-white">Все статьи</a>
+    <button id="loadMore" type="button" class="btn btn-outline-primary" onclick="loadMorePost()">Загрузить еще</button>
+
+    <script>
+            async function loadSortedPosts(ascending) {
+                const response = await fetch(`/Post/LoadPosts?ascending=${ascending}&skip=0`);
+                if (response.ok) {
+                    const html = await response.text();
+                    document.getElementById("postList").innerHTML = html;
+
+                    const btn = document.getElementById("loadMore");
+                    if (btn) btn.style.display = "inline-block";
+                }
+            }
+
+            async function loadMorePost() {
+                const ascending = document.getElementById("sortSelect").value;
+                const container = document.getElementById("postList");
+                const count = container.children.length;
+                const btn = document.getElementById("loadMore");
+
+                const response = await fetch(`/Post/LoadPosts?ascending=${ascending}&skip=${count}`);
+                if (response.ok) {
+                    const html = await response.text();
+
+                    if (html.trim() === "") {
+                        if (btn) btn.style.display = "none";
+                    } else {
+                        container.insertAdjacentHTML("beforeend", html);
+                    }
+                }
+            }
+    </script>
 </div>

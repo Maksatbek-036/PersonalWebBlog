@@ -1,0 +1,40 @@
+﻿@model IEnumerable<Post>
+@{
+    Layout = null;
+}
+
+
+    @if (Model == null)
+    {
+        <h2>Статьи скоро появятся</h2>
+    }
+    else
+    {
+
+        @foreach (var post in Model)
+        {
+            <div>
+
+            <a href="@Url.Action("Detail", "Post", new { id = post.Id })" class="list-group-item list-group-item-action py-1">
+                <span class="text-muted">@post.Created</span>
+                <h5 class="mb-0 fs-3 text-black">@post.Title</h5>
+
+
+                @if (!string.IsNullOrEmpty(post.Summary))
+                {
+                    <p class="mb-0 text-muted">@post.Summary</p>
+                }
+            </a>
+            <div class="flex flex-wrap text-end ">
+                @for (int i = 0; i < post.Tags.Count; i++)
+                {
+                    <a href="/@post.Tags[i].Id">#@post.Tags[i].Name</a>
+                }
+            </div>
+            </div>
+
+        }
+    }
+
+
+
