@@ -42,22 +42,6 @@ namespace WebApp.Controllers
 
 
 
-        private SiteProfile GetData()
-        {
-           var profile = new SiteProfile
-            {
-                AvatarUrl = "maks.jfif",
-                FullName = "Maksat",
-                Tagline = "Product Manager",
-                ShortBio = "Привет! Я начинающий IT-специалист с образованием в сфере информационных систем и технологий. Разрабатываю веб- и десктопные приложения на C# и .NET, а также увлекаюсь администрированием Windows и компьютерными сетями. В этом блоге делюсь практическим опытом, заметками по настройке систем и разборами задач из реальной разработки.",
-                Email = "maksatbek036@gmail.com",
-                TelegramUrl = "telegram",
-                GitHubUrl = "https://github.com/Maksatbek-036?"
-
-            };
-            return profile;
-
-        }
 
 
 

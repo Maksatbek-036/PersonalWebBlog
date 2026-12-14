@@ -1,0 +1,24 @@
+﻿@model IEnumerable<Post>;
+@{
+    ViewData["Title"] = "Tag";
+}
+<h1>Статьи</h1>
+@if (Model.Count()==0)
+{
+    <h2 >Нет публикаций по этому тегу</h2>
+}
+else
+{
+
+    <div id="postList" class="post list-group text-break text-lg-start mb-1">
+
+        <partial name="~/Views/Post/_PostList.cshtml" model="Model" />
+    </div>
+}
+
+
+
+
+   
+
+

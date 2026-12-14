@@ -25,10 +25,10 @@
                     <p class="mb-0 text-muted">@post.Summary</p>
                 }
             </a>
-            <div class="flex flex-wrap text-end ">
+            <div class=" d-inline-block ">
                 @for (int i = 0; i < post.Tags.Count; i++)
                 {
-                    <a href="/@post.Tags[i].Id">#@post.Tags[i].Name</a>
+                    <a href="@Url.Action("Index","Tag",new{slug=post.Tags[i].Slug})">@post.Tags[i].Name</a>
                 }
             </div>
             </div>
