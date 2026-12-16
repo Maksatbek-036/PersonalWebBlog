@@ -19,8 +19,7 @@ namespace WebApp.Repository
         Updated = DateTime.Now.AddDays(-8),
         Tags = new List<Tag>
         {
-            new Tag { Name = "C#" },
-            new Tag { Name = "ASP.NET" }
+             new Tag { Id = 3,Name="ASP.NET",Slug="asp.netcore" },
         }
     },
     new Post()
@@ -35,8 +34,7 @@ namespace WebApp.Repository
         Updated = DateTime.Now.AddDays(-5),
         Tags = new List<Tag>
         {
-            new Tag { Name = "SQL" },
-            new Tag { Name = "Базы данных" }
+            new Tag { Id = 4,Name="Android",Slug="adnroid" }
         }
     },
     new Post()
@@ -51,8 +49,8 @@ namespace WebApp.Repository
         Updated = DateTime.Now.AddDays(-1),
         Tags = new List<Tag>
         {
-            new Tag { Name = "Git" },
-            new Tag { Name = "Инструменты" }
+            new Tag { Id = 1,Name="Docker",Slug="Docker" },
+            new Tag { Id = 2,Name="C#",Slug="csharp" },
         }
     },
     new Post()
@@ -67,7 +65,7 @@ namespace WebApp.Repository
         Updated = DateTime.Now,
         Tags = new List<Tag>
         {
-            new Tag { Name = "Docker" }
+           new Tag { Id = 5,Name="Gadjet",Slug="electronics" }
         }
     }
     ,
@@ -83,7 +81,7 @@ namespace WebApp.Repository
         Updated = DateTime.Now,
         Tags = new List<Tag>
         {
-            new Tag { Name = "Docker" }
+           new Tag { Id = 5,Name="Gadjet",Slug="electronics" }
         }
     },
     new Post()
@@ -98,7 +96,7 @@ namespace WebApp.Repository
         Updated = DateTime.Now,
         Tags = new List<Tag>
         {
-            new Tag { Name = "Docker" }
+            new Tag { Id = 5,Name="Gadjet",Slug="electronics" }
         }
     }
 };

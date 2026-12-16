@@ -1,3 +1,4 @@
+
 using WebApp.Repository;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -5,6 +6,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 builder.Services.AddSingleton<PostRepository>();
+builder.Services.AddSingleton<TagRepository>();
 
 var app = builder.Build();
 
@@ -22,7 +24,11 @@ app.UseRouting();
 app.UseAuthorization();
 
 app.MapStaticAssets();
-
+app.MapControllerRoute(
+    name: "Tag",
+    pattern: "tag/{slug}",
+    defaults: new { controller = "Tag", action = "Index" }
+    );
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")
