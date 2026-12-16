@@ -117,13 +117,30 @@ namespace WebApp.Repository
         }
         public Post GetById(int id)
         {
-            
-            var post = posts.FirstOrDefault(p=>p.Id==id);
-            
-           
-            return post;
+           return posts.FirstOrDefault(p => p.Id == id);
 
         }
+        public int? GetPrevious(int id)
+        {
+            var sortedPosts = GetSortedByDate(true);
+            var currentIndex = Array.FindIndex(sortedPosts, p => p.Id == id);
+            if (currentIndex > 0)
+            {
+                return sortedPosts[currentIndex - 1].Id;
+            }
+            return null;
+        }
+        public int? GetNext(int id)
+        {
+            var sortedPosts = GetSortedByDate(true);
+            var currentIndex = Array.FindIndex(sortedPosts, p => p.Id == id);
+            if (currentIndex < sortedPosts.Length - 1)
+            {
+                return sortedPosts[currentIndex + 1].Id;
+            }
+            return null;
+        }
+
         public Post[] GetSortedByDate(bool ascending)
         {
             if (ascending)
