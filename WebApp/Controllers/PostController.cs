@@ -22,7 +22,12 @@ namespace WebApp.Controllers
         public IActionResult Detail(int id)
         {
             var model = postRepository.GetById(id);
-           
+           if(model== null)
+            {
+                return NotFound();
+            }
+            ViewBag.PreviousId = postRepository.GetPrevious(id);
+            ViewBag.NextId = postRepository.GetNext(id);
             return View("PostDetail", model);
         }
       public IActionResult Sort(bool ascending)

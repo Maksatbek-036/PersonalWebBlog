@@ -11,13 +11,24 @@
 <p>
     @Model.Content;
 </p>
-<div>
+<div  >
+   @if(ViewBag.PreviousId != null)
+    {
+    <a class="btn btn-outline-primary" href="@Url.Action("Detail", "Post", new { id = ViewBag.PreviousId })">Назад к предыдущей</a>
+    }
+    else
+    {
+    <span>Предыдущей нет</span>
+    }
+    @if(ViewBag.NextId != null)
+    {
     
-   
-        <a href="@Url.Action("Detail", "Post", new { id = Model.Id - 1 })">Назад к предыдущей</a>
-        <a href="@Url.Action("Detail", "Post", new { id = Model.Id + 1 })">К следующей</a>
+        <a class="btn btn-outline-primary" href="@Url.Action("Detail", "Post", new { id = ViewBag.NextId })">К следующей</a>
+    }
+    else
+    {
+    <span>Следующей нет</span>
+    }
     
-
-
 </div>
 
