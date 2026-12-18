@@ -17,7 +17,7 @@
 
             <a href="@Url.Action("Detail", "Post", new { id = post.Id })" class="list-group-item list-group-item-action py-1">
                 <span class="text-muted">@post.Created</span>
-                <h5 class="mb-0 fs-3 text-black">@post.Title</h5>
+                <h5 class="mb-0  text-black">@post.Title</h5>
 
 
                 @if (!string.IsNullOrEmpty(post.Summary))

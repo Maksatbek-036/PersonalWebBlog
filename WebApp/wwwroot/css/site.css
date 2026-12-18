@@ -6,6 +6,7 @@ html {
   html {
     font-size: 16px;
   }
+   
 }
 
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
@@ -32,6 +33,7 @@ body {
 .avatar-img {
     width: 290px;
     height: 290px;
+    object-fit: cover;
 }
 .SiteProfile {
     display: flex;
@@ -51,12 +53,16 @@ body {
 }
 .shortBio {
     font-family: Magneto;
-    font-size: x-large;
+   
   
     overflow-wrap: break-word; /* переносит слишком длинные слова/ссылки */
     word-break: break-word;
     white-space: normal;
     border: 1px solid rgba(0, 0, 0, 0.15); /* толщина | стиль | цвет */
-   
-   
+}
+@media (max-width: 768px) {
+    .avatar-img {
+        width: 150px;
+        height: 150px;
+    }
 }

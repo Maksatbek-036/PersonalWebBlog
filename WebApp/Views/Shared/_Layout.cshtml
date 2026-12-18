@@ -11,14 +11,12 @@
 </head>
 <body>
     <header>
-        @* <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <ul class="d-flex container list-unstyled fs-5 border-1 border-black justify-content-sm-evenly ">
-                <li class="list-group-item">dsafaf</li>
-                <li>dsafaf</li>
-
-                <li>dsafaf</li>
-            </ul>
-        </nav> *@
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white justify-content-end ">
+      <form class="d-inline-flex  " action="@Url.Action("Index", "Search")">
+          <input  class="form-control m-1"type="search" placeholder="Поиск по названию и тегу" name="query" />
+            <button type="submit" class="btn btn-outline-success my-1">Найти</button>
+      </form>
+      </nav>
     </header>
     <div class="container">
         <main role="main" class="pb-3">
