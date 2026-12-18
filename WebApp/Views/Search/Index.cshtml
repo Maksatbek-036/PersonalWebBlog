@@ -1,0 +1,30 @@
+﻿@model IEnumerable<Post>;
+@{
+    ViewData["Title"] = "Search";
+}
+@if(Model.Count() == 0)
+{
+<h1>По вашему запросу ничего не найдено</h1>
+<a href="@Url.Action("Index", "Post")">Показать все статьи</a>
+}
+
+
+
+<div id="postList" class="post list-group text-break text-lg-start mb-1">
+
+    <partial name="~/Views/Post/_PostList.cshtml" model="Model" />
+</div>
+
+<script>
+    async function loadSortedPosts(ascending) {
+        const response = await fetch(`/Post/Sort?ascending=${ascending}`);
+        if (response.ok) {
+            const html = await response.text();
+            document.getElementById("postList").innerHTML = html;
+        }
+    }
+</script>
+
+   
+
+

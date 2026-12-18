@@ -161,7 +161,19 @@ namespace WebApp.Repository
             result = result.Skip(skip).Take(take).ToArray();
             return result;
         }
-      
 
+        public Post[] GetAllByQuery(string query)
+        {
+            if(string.IsNullOrWhiteSpace(query))
+            {
+                return new Post[0];
+            }
+            query = query.ToLower();
+           var result = from p in posts
+                        where p.IsPublished == true && (p.Title.ToLower().Contains(query) ||p.Tags.Any(t=>t.Name.ToLower()==query))
+                        select p;
+            return result.ToArray();
+
+        }
     }
 }
