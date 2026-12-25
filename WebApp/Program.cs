@@ -8,6 +8,7 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddSingleton<PostRepository>();
 builder.Services.AddSingleton<TagRepository>();
 
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
