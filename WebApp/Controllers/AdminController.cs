@@ -1,15 +1,19 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using WebApp.Models;
+﻿using BL;
+
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace WebApp.Controllers
 {
     public class AdminController : Controller
     {
-        private readonly IConfiguration _configuration;
+        private readonly IConfiguration configuration;
+        private readonly ITagRepository tagRepository;
 
-        public AdminController(IConfiguration configuration)
+        public AdminController(IConfiguration configuration, ITagRepository tagRepository)
         {
-            _configuration = configuration;
+            this.configuration = configuration;
+            this.tagRepository = tagRepository;
         }
 
         public IActionResult Login(string username,string password)
@@ -17,8 +21,8 @@ namespace WebApp.Controllers
             Dictionary<string, string> model = new Dictionary<string, string>();
             var admin = new Admin()
             {
-                Name = _configuration["BlogCredentials:Login"],
-                Password = _configuration["BlogCredentials:Password"]
+                Name = configuration["Admin:Login"],
+                Password = configuration["Admin:Password"]
             };
 
             if(username!=null || password != null)
@@ -39,5 +43,12 @@ namespace WebApp.Controllers
         {
             return View();
         }
+        public IActionResult PostPanel()
+        {
+
+            var model= tagRepository.GetAll();
+            return View(model);
+        }
+
     }
 }

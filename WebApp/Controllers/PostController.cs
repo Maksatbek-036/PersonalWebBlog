@@ -1,16 +1,46 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using WebApp.Models;
-using WebApp.Repository;
+﻿using BL;
+
+using Microsoft.AspNetCore.Mvc;
+
+
 
 namespace WebApp.Controllers
 {
     public class PostController : Controller
     {
-        private readonly PostRepository postRepository;
+        private readonly IPostRepository postRepository;
+        private readonly ITagRepository tagRepository;
 
-        public PostController(PostRepository postRepository)
+
+
+        public PostController(IPostRepository postRepository, ITagRepository tagRepository)
         {
             this.postRepository = postRepository;
+            this.tagRepository = tagRepository;
+        }
+
+        public IActionResult Create(string title, string content, List<int> tagIds, bool isPublished)
+        {
+            var tags = tagIds.Select(id => tagRepository.GetById(id)).ToList();
+            var post = new Post()
+           {
+               Title = title,
+               Content = content,
+               IsPublished = isPublished,
+               Created = DateTime.Now,
+               Updated = DateTime.Now,
+               Tags = tags
+
+            };
+            postRepository.Create(post);
+return RedirectToAction("Index","Admin");
+        }
+        public IActionResult Edit(int id)
+        {
+            var model = postRepository.GetById(id);
+
+            return View("PostPanel",model);
+          
         }
 
         public IActionResult Index()

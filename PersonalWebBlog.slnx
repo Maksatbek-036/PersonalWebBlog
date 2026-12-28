@@ -1,3 +1,5 @@
 <Solution>
+  <Project Path="BL/BL.csproj" Id="c557eb65-8d80-485e-b555-94b51eb0c614" />
+  <Project Path="Infastructure/Infastructure.csproj" Id="a2ea00a2-f12e-4dfc-aab3-9811b331e43a" />
   <Project Path="WebApp/WebApp.csproj" Id="7bf6f9fc-dd36-444c-8f67-91ec401a3611" />
 </Solution>

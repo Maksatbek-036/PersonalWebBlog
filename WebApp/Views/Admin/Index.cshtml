@@ -3,15 +3,10 @@
     ViewData["Title"] = "Admin Panel";
     Layout = "~/Views/Shared/LayoutAdmin.cshtml";
 }
-<h1>Админ панель</h1>
-<ul class="list-group  list-group-item-action list-unstyled">
-    <li class="list-group-item-action">
-        <a>Создать пост</a>
-    </li>
-    <li class="list-group-item-action">
-        <a>Редактировать пост</a>
-    </li>
-    <li class="list-group-item-action">
-        <a>Удалить пост</a>
+<ul>
+    <li>
+        <a class="list-inline-item" href="@Url.Action("PostPanel", "Admin")">Управление статьями</a>
+        <a class="list-inline-item" href="@Url.Action("ManageTags", "Admin")">Тег</a>
+        <a class="list-inline-item" href="@Url.Action("EditProfile", "Admin")">Настроить профиль</a>
     </li>
 </ul>

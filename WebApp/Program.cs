@@ -1,12 +1,13 @@
 
+using BL;
 using WebApp.Repository;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
-builder.Services.AddSingleton<PostRepository>();
-builder.Services.AddSingleton<TagRepository>();
+builder.Services.AddSingleton<BL.IPostRepository,PostRepository>();
+builder.Services.AddSingleton<ITagRepository,TagRepository>();
 
 var app = builder.Build();
 

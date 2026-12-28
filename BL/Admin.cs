@@ -1,4 +1,4 @@
-﻿namespace WebApp.Models
+﻿namespace BL
 {
     public class Admin
     {

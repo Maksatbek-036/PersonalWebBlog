@@ -1,8 +1,9 @@
-﻿using WebApp.Models;
+﻿using BL;
+using WebApp.Models;
 
 namespace WebApp.Repository
 {
-    public class TagRepository
+    public class TagRepository : ITagRepository
     {
         private readonly Tag[] tags = new[]
         {
@@ -13,11 +14,29 @@ namespace WebApp.Repository
             new Tag { Id = 6,Name="Android",Slug="android1" },
             new Tag { Id = 5,Name="Gadjet",Slug="electronics" }
         };
+
+        public Tag[] GetAll()
+        {
+            return tags;
+        }
+
+        public Tag GetById(int tagId)
+        {
+            
+            if(tagId <= 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(tagId), "Tag ID must be greater than zero.");
+            }
+            return tags.First(t => t.Id == tagId);
+        }
+
         public Tag GetBySlag(string slug)
         {
-           var result=tags.SingleOrDefault(t=>t.Slug==slug);
+            var result = tags.SingleOrDefault(t => t.Slug == slug);
             return result;
         }
+
+       
 
     }
 }

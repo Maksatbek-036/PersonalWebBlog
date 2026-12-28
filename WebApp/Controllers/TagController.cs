@@ -1,16 +1,17 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using BL;
+using Microsoft.AspNetCore.Mvc;
 using WebApp.Repository;
 
 namespace WebApp.Controllers
 {
     public class TagController : Controller
     {
-        private readonly PostRepository postRepository;
-        private readonly TagRepository tagRepository;
+        private readonly IPostRepository postRepository;
+        private readonly ITagRepository tagRepository;
 
      
 
-        public TagController(PostRepository postRepository, TagRepository tagRepository) 
+        public TagController(IPostRepository postRepository, ITagRepository tagRepository) 
         {
             this.tagRepository = tagRepository;
             this.postRepository = postRepository;

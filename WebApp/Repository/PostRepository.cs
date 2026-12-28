@@ -1,12 +1,12 @@
-﻿using WebApp.Models;
+﻿using BL;
+using WebApp.Models;
 
 namespace WebApp.Repository
 {
-    public class PostRepository
+    public class PostRepository : IPostRepository
     {
 
-        private Post[] posts = new Post[]
-{
+        private Post[] posts = new Post[]{
     new Post()
     {
         Id = 1,
@@ -110,14 +110,14 @@ namespace WebApp.Repository
         public Post[] GetAll()
         {
             var res = from p in posts
-                      where p.IsPublished == true 
+                      where p.IsPublished == true
                       select p;
 
             return res.ToArray();
         }
         public Post GetById(int id)
         {
-           return posts.FirstOrDefault(p => p.Id == id);
+            return posts.FirstOrDefault(p => p.Id == id);
 
         }
         public int? GetPrevious(int id)
@@ -145,16 +145,16 @@ namespace WebApp.Repository
         {
             if (ascending)
             {
-                
+
                 return posts.OrderBy(p => p.Created).ToArray();
             }
             else
             {
-              
+
                 return posts.OrderByDescending(p => p.Created).ToArray();
             }
         }
-        public Post[]GetPostsByPart(bool ascending=false,int skip=0,int take=3)
+        public Post[] GetPostsByPart(bool ascending = false, int skip = 0, int take = 3)
         {
             var result = GetAll();
             result = GetSortedByDate(ascending);
@@ -164,16 +164,42 @@ namespace WebApp.Repository
 
         public Post[] GetAllByQuery(string query)
         {
-            if(string.IsNullOrWhiteSpace(query))
+            if (string.IsNullOrWhiteSpace(query))
             {
                 return new Post[0];
             }
             query = query.ToLower();
-           var result = from p in posts
-                        where p.IsPublished == true && (p.Title.ToLower().Contains(query) ||p.Tags.Any(t=>t.Name.ToLower()==query))
-                        select p;
+            var result = from p in posts
+                         where p.IsPublished == true && (p.Title.ToLower().Contains(query) || p.Tags.Any(t => t.Name.ToLower() == query))
+                         select p;
             return result.ToArray();
 
+        }
+
+        public Post Create(Post post)
+        {
+            if (post == null)
+            {
+                throw new ArgumentNullException(nameof(post));
+            }
+            int lastId = posts.Length - 1;
+
+            posts[lastId] = post;
+            return post;
+        }
+
+        public void Update(Post post)
+        {
+            if (post == null)
+            {
+                throw new ArgumentNullException(nameof(post));
+            }
+
+            if (posts.Any(p => p.Id == post.Id))
+            {
+                var index = Array.FindIndex(posts, p => p.Id == post.Id);
+                posts[index] = post;
+            }
         }
     }
 }
